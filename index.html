@@ -1,125 +1,927 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shubham Kadam | QA Automation Engineer</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #101827;
-            color: white;
-            line-height: 1.6;
-        }
-        header {
-            text-align: center;
-            padding: 75px 20px;
-            background: #17243a;
-        }
-        h1 { font-size: 42px; margin-bottom: 10px; }
-        h2 { color: #38bdf8; }
-        .btn {
-            display: inline-block;
-            padding: 12px 22px;
-            margin: 10px;
-            background: #0284c7;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-        }
-        section {
-            max-width: 900px;
-            margin: auto;
-            padding: 35px 20px;
-        }
-        .card {
-            background: #1e293b;
-            padding: 20px;
-            margin: 15px 0;
-            border-radius: 10px;
-        }
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #17243a;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;padding:0}
+[hidden]{display:none!important}
+</style>
+<title>Shubham Kadam</title>
+<meta name="description" content="Portfolio and online CV of Shubham Vishwas Kadam, Playwright Automation Engineer and QA Engineer based in Pune, Maharashtra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky bar with scroll progress and section tracking. Hero pairs the name with a live Playwright run; projects open as tabs; experience runs as a timeline. */
+:root {
+  --bg: #F5F6FB;
+  --surface: #FFFFFF;
+  --surface-2: #ECEEF8;
+  --ink: #0F1330;
+  --muted: #4F5775;
+  --line: #D9DDEE;
+  --accent: #3447F5;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E4E7FE;
+  --pass: #12803F;
+  --term-bg: #0E1230;
+  --term-fg: #DDE2FF;
+  --term-dim: #8B94C9;
+  --term-line: rgba(255, 255, 255, 0.14);
+  --term-pass: #5FE08F;
+  --term-run: #FFD166;
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A0D1F;
+    --surface: #121733;
+    --surface-2: #1A2042;
+    --ink: #ECEEFF;
+    --muted: #A4ACD3;
+    --line: #262D57;
+    --accent: #8F9CFF;
+    --accent-ink: #0A0D2A;
+    --accent-soft: #1E2552;
+    --pass: #5FE08F;
+    --term-bg: #060818;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A0D1F;
+  --surface: #121733;
+  --surface-2: #1A2042;
+  --ink: #ECEEFF;
+  --muted: #A4ACD3;
+  --line: #262D57;
+  --accent: #8F9CFF;
+  --accent-ink: #0A0D2A;
+  --accent-soft: #1E2552;
+  --pass: #5FE08F;
+  --term-bg: #060818;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  padding-block: 0;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+a { color: var(--accent); }
+p { margin: 0; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* header */
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.head-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding-block: 10px; }
+.brand { margin-right: auto; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+.nav { order: 3; flex: 1 1 100%; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { padding: 5px 12px; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; white-space: nowrap; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="true"] { background: var(--accent-soft); color: var(--accent); }
+.theme-btn { font: inherit; font-size: 0.82rem; font-weight: 500; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+.theme-btn:hover { border-color: var(--accent); }
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+@media (min-width: 840px) {
+  .nav { order: 0; flex: 0 1 auto; }
+}
+
+/* hero */
+.hero { position: relative; overflow: hidden; padding-block: 56px 56px; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--line) 1.2px, transparent 1.5px); background-size: 24px 24px; -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 95%); mask-image: linear-gradient(to bottom, #000 25%, transparent 95%); pointer-events: none; }
+.hero .wrap { position: relative; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 20px; text-wrap: balance; }
+.lede { font-size: 1.08rem; color: var(--muted); max-width: 54ch; margin-bottom: 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 11px 22px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1px solid var(--accent); transition: transform 0.15s ease, filter 0.15s ease; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-ghost { background: transparent; color: var(--accent); }
+.hero-links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 22px; font-size: 0.92rem; color: var(--muted); }
+.hero-links a { color: var(--ink); font-weight: 500; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 24px; margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--line); }
+.stat b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 2.1rem; line-height: 1.1; letter-spacing: -0.02em; }
+.stat span { font-size: 0.88rem; color: var(--muted); }
+
+/* terminal */
+.term { background: var(--term-bg); color: var(--term-fg); border-radius: 14px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 28px 50px -30px rgba(15, 19, 48, 0.55); min-width: 0; }
+.term-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--term-line); font-family: var(--font-mono); font-size: 0.74rem; color: var(--term-dim); }
+.term-bar .title { margin-right: auto; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--term-line); }
+.rerun { font-family: var(--font-mono); font-size: 0.72rem; color: var(--term-fg); background: transparent; border: 1px solid var(--term-line); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.rerun:hover:not(:disabled) { border-color: var(--term-fg); }
+.rerun:disabled { opacity: 0.5; cursor: default; }
+.term-body { padding: 16px; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.75; }
+.term-body .cmd { color: var(--term-fg); font-weight: 500; }
+.term-body .dim { color: var(--term-dim); }
+.tests { list-style: none; margin: 8px 0; padding: 0; }
+.t-row { display: flex; gap: 10px; }
+.t-row .mark { flex: none; width: 1.2em; color: var(--term-dim); }
+.t-row .name { min-width: 0; }
+.t-row .name em { font-style: normal; color: var(--term-dim); }
+.t-row[data-state="run"] .mark { color: var(--term-run); }
+.t-row[data-state="pass"] .mark { color: var(--term-pass); }
+.t-sum { font-weight: 500; color: var(--term-dim); }
+.t-sum[data-state="pass"] { color: var(--term-pass); }
+.term-note { padding: 10px 16px 14px; border-top: 1px solid var(--term-line); font-size: 0.78rem; color: var(--term-dim); }
+
+/* sections */
+section { padding-block: 72px; border-top: 1px solid var(--line); scroll-margin-top: 96px; }
+.sec-head { display: grid; gap: 8px; margin-bottom: 36px; max-width: 62ch; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.15; margin: 0; text-wrap: balance; }
+.sec-head p { color: var(--muted); }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; letter-spacing: -0.01em; margin: 0; }
+.checks { margin: 0; padding-left: 1.2rem; display: grid; gap: 10px; }
+.checks li::marker { color: var(--accent); }
+
+.profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 40px; }
+.profile .sec-head { margin: 0; }
+
+/* skills */
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 32px 40px; }
+.skill-group { border-top: 1px solid var(--line); padding-top: 14px; min-width: 0; }
+.skill-group h3 { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: 0.88rem; padding: 4px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); transition: transform 0.15s ease, border-color 0.15s ease; }
+.tag:hover { transform: translateY(-2px); border-color: var(--accent); }
+.tag.core { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+/* experience */
+.timeline { position: relative; display: grid; gap: 40px; margin-left: 7px; padding-left: 30px; border-left: 2px solid var(--line); }
+.job { position: relative; min-width: 0; }
+.job::before { content: ""; position: absolute; left: -38px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+.job-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 4px; }
+.job-top time { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; }
+.job .where { color: var(--muted); margin-bottom: 14px; }
+
+/* projects */
+.proj { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.tablist { display: grid; gap: 8px; min-width: 0; }
+.tab { text-align: left; font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; cursor: pointer; display: grid; gap: 2px; transition: border-color 0.15s ease, background 0.15s ease; }
+.tab:hover { border-color: var(--accent); }
+.tab b { font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; }
+.tab small { color: var(--muted); font-size: 0.8rem; }
+.tab[aria-selected="true"] { background: var(--surface); border-color: var(--accent); box-shadow: 0 10px 24px -18px var(--accent); }
+.tab[aria-selected="true"] b { color: var(--accent); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; min-width: 0; }
+.panel h3 { font-size: 1.3rem; margin-bottom: 10px; }
+.panel-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip { font-family: var(--font-mono); font-size: 0.74rem; padding: 2px 10px; border-radius: 4px; background: var(--surface-2); color: var(--muted); }
+.panel .desc { color: var(--muted); margin-bottom: 18px; }
+.panel h4 { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+
+/* approach */
+.approach { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.how { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; min-width: 0; transition: transform 0.15s ease, border-color 0.15s ease; }
+.how:hover { transform: translateY(-3px); border-color: var(--accent); }
+.how h3 { margin-bottom: 8px; }
+.how p { color: var(--muted); font-size: 0.95rem; }
+.cmds { margin-top: 32px; display: grid; gap: 10px; max-width: 560px; }
+.cmd-row { display: flex; align-items: center; gap: 12px; background: var(--term-bg); color: var(--term-fg); border-radius: 10px; padding: 10px 12px 10px 16px; }
+.cmd-row code { flex: 1; min-width: 0; overflow-x: auto; font-family: var(--font-mono); font-size: 0.85rem; white-space: nowrap; }
+.copy { flex: none; font-family: var(--font-mono); font-size: 0.72rem; color: var(--term-fg); background: transparent; border: 1px solid var(--term-line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.copy:hover { border-color: var(--term-fg); }
+.cmds-note { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+/* education */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; }
+.cert { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; padding: 18px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.cert strong { font-family: var(--font-display); font-weight: 600; }
+.cert span { color: var(--muted); font-size: 0.92rem; }
+.cert .ok { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pass); border: 1px solid var(--pass); border-radius: 999px; padding: 1px 10px; }
+
+/* contact */
+.contact { display: grid; gap: 0; max-width: 680px; }
+.c-row { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.c-row:first-child { border-top: 1px solid var(--line); }
+.c-label { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.c-val { font-weight: 500; word-break: break-word; min-width: 0; }
+.c-row .copy { color: var(--accent); border-color: var(--line); }
+.c-row .copy:hover { border-color: var(--accent); }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 0.88rem; }
+
+/* skills ticker */
+.ticker { border-block: 1px solid var(--line); background: var(--surface); padding-block: 14px; }
+.ticker-view { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+.ticker-track { display: flex; width: max-content; animation: slide 50s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-group { display: flex; flex: none; }
+.ticker-item { display: flex; align-items: center; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.ticker-item::after { content: ""; width: 6px; height: 6px; margin-inline: 22px; background: var(--accent); transform: rotate(45deg); opacity: 0.7; }
+.ticker-item.hot { color: var(--ink); font-weight: 500; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* browser demo */
+.demo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.browser { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-width: 0; box-shadow: 0 24px 44px -30px rgba(15, 19, 48, 0.35); }
+.b-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.b-bar .dots i { background: var(--line); }
+.url { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.replay { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.replay:hover:not(:disabled) { border-color: var(--accent); }
+.replay:disabled { opacity: 0.5; cursor: default; }
+.b-page { position: relative; padding: 18px; min-height: 300px; }
+.app-nav { display: flex; gap: 18px; align-items: center; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
+.app-nav b { font-family: var(--font-display); color: var(--ink); margin-right: auto; }
+.course { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.course h4 { font-family: var(--font-display); font-size: 1rem; margin: 0 0 2px; }
+.course p { font-size: 0.84rem; color: var(--muted); }
+.enroll { display: inline-block; padding: 8px 20px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 0.9rem; transition: transform 0.12s ease, background 0.2s ease; user-select: none; }
+.enroll[data-state="press"] { transform: scale(0.94); }
+.enroll[data-state="done"] { background: var(--pass); color: var(--bg); }
+.toast { margin-top: 16px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--pass); color: var(--pass); background: var(--surface); font-size: 0.88rem; font-weight: 500; transition: transform 0.35s ease, opacity 0.35s ease; }
+.toast span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--pass); color: var(--bg); font-size: 0.7rem; }
+.toast[data-show="false"] { opacity: 0; transform: translateY(8px); }
+.course.dim { margin-top: 14px; opacity: 0.75; }
+.enroll.off { background: var(--surface-2); color: var(--muted); }
+.hl { position: absolute; pointer-events: none; border: 2px solid var(--accent); border-radius: 10px; box-shadow: 0 0 0 4px var(--accent-soft); opacity: 0; transition: opacity 0.2s ease; }
+.hl[data-show="true"] { opacity: 1; }
+.hl span { position: absolute; left: -2px; bottom: 100%; margin-bottom: 8px; white-space: nowrap; font-family: var(--font-mono); font-size: 0.68rem; background: var(--accent); color: var(--accent-ink); padding: 2px 8px; border-radius: 4px; }
+.hl.flip span { left: auto; right: -2px; }
+.cursor { position: absolute; left: 0; top: 0; width: 22px; height: 22px; pointer-events: none; opacity: 0; transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35)); }
+.cursor[data-show="true"] { opacity: 1; }
+.cursor svg { width: 100%; height: 100%; display: block; }
+.cursor path { fill: var(--ink); stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: round; }
+
+.steps { background: var(--term-bg); color: var(--term-fg); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.steps h3 { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--term-dim); }
+.step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.step { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid transparent; transition: background 0.2s ease, border-color 0.2s ease; }
+.step[data-state="run"] { background: rgba(255, 255, 255, 0.06); border-color: var(--term-line); }
+.step .mark { font-family: var(--font-mono); color: var(--term-dim); }
+.step[data-state="run"] .mark { color: var(--term-run); }
+.step[data-state="pass"] .mark { color: var(--term-pass); }
+.step code { display: block; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.55; overflow-wrap: anywhere; }
+.step code .k { color: #8FD0F0; }
+.step code .s { color: #A6E3B0; }
+.step small { display: block; color: var(--term-dim); font-size: 0.8rem; margin-top: 2px; }
+.result { margin-top: auto; font-family: var(--font-mono); font-size: 0.82rem; color: var(--term-dim); border-top: 1px solid var(--term-line); padding-top: 12px; }
+.result[data-state="pass"] { color: var(--term-pass); }
+.steps-note { font-size: 0.78rem; color: var(--term-dim); }
+
+/* workflow */
+.flow-head { margin: 72px 0 36px; max-width: 62ch; }
+.flow-head h3 { font-size: 1.35rem; margin-bottom: 6px; }
+.flow-head p { color: var(--muted); }
+.flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.node { position: relative; display: grid; justify-items: center; text-align: center; gap: 6px; padding: 0 4px; }
+.node .bubble { position: relative; z-index: 1; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 4px; background: var(--surface); border: 2px solid var(--line); color: var(--accent); animation: lit 8.4s infinite; animation-delay: calc(var(--i) * 1.4s); }
+.node .bubble svg { width: 24px; height: 24px; }
+.node b { font-family: var(--font-display); font-size: 0.92rem; font-weight: 600; }
+.node small { color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
+.node:not(:last-child)::after { content: ""; position: absolute; top: 27px; left: calc(50% + 32px); width: calc(100% - 52px); height: 2px; background: var(--line); animation: linelit 8.4s infinite; animation-delay: calc(var(--i) * 1.4s); }
+@keyframes lit {
+  0%, 12% { border-color: var(--accent); background: var(--accent-soft); transform: scale(1.08); }
+  18%, 100% { border-color: var(--line); background: var(--surface); transform: scale(1); }
+}
+@keyframes linelit {
+  0%, 12% { background: var(--accent); }
+  18%, 100% { background: var(--line); }
+}
+
+/* card icons */
+.ico { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 14px; background: var(--accent-soft); color: var(--accent); transition: background 0.15s ease, color 0.15s ease; }
+.ico svg { width: 22px; height: 22px; }
+.how:hover .ico { background: var(--accent); color: var(--accent-ink); }
+
+/* scroll rise: motion only, content is always visible */
+@keyframes rise { from { transform: translateY(26px); } to { transform: translateY(0); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .how, .skill-group, .job { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+  }
+}
+
+@media (max-width: 900px) {
+  .demo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .node { grid-template-columns: 56px minmax(0, 1fr); justify-items: start; text-align: left; column-gap: 16px; row-gap: 0; padding: 0; }
+  .node .bubble { grid-row: 1 / 3; margin-bottom: 0; }
+  .node b { align-self: end; }
+  .node small { align-self: start; }
+  .node:not(:last-child)::after { top: 56px; left: 27px; width: 2px; height: 22px; }
+}
+@media (max-width: 640px) {
+  .app-nav span:last-child { display: none; }
+  .flow-head { margin-top: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; flex-wrap: wrap; width: auto; }
+  .ticker-group[aria-hidden="true"] { display: none; }
+  .ticker-group { flex-wrap: wrap; row-gap: 8px; }
+  .node .bubble, .node::after { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .profile { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .proj { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .tablist { display: flex; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+  .tab { flex: none; max-width: 240px; }
+}
+@media (max-width: 640px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  section { padding-block: 52px; }
+  .panel { padding: 20px; }
+  .c-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .c-label { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .tag, .how, .tab { transition: none; }
+  .btn:hover, .tag:hover, .how:hover { transform: none; }
+}
+</style>
 </head>
 <body>
-
-<header>
-    <h1>Shubham Kadam</h1>
-    <h2>QA Automation Engineer</h2>
-    <p>3.5 Years of Experience | Manual Testing | Playwright | TypeScript | API Testing</p>
-    <a class="btn" href="https://github.com/shubhamkadam1132">GitHub Profile</a>
-    <a class="btn" href="mailto:your-email@example.com">Contact Me</a>
+<div id="top"></div>
+<header class="site-header">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">Shubham<span>.</span>Kadam</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#demo">How I test</a>
+      <a href="#profile">Profile</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#approach">Playwright</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" id="theme" type="button" aria-pressed="false">Theme: <span>Dark</span></button>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
 
-<section>
-    <h2>About Me</h2>
-    <p>
-        I am a QA Automation Engineer with 3.5 years of experience
-        in software testing, test automation, manual testing,
-        Playwright, TypeScript and API testing.
-        I focus on delivering reliable and high-quality software.
-    </p>
-</section>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Playwright Automation Engineer | QA Engineer</p>
+          <h1>Shubham Vishwas Kadam</h1>
+          <p class="lede">QA Automation Engineer with 3.5 years of experience testing web-based and client/server applications, manually and with Playwright and TypeScript. Pune, Maharashtra.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">See my projects</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+          <div class="hero-links">
+            <a href="https://github.com/shubhamkadam1132" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com/in/shubham-kadam-00195b153/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
 
-<section>
-    <h2>Technical Skills</h2>
-    <div class="card">
-        <p><b>Automation:</b> Playwright, TypeScript</p>
-        <p><b>Testing:</b> Manual Testing, Functional Testing, Regression Testing</p>
-        <p><b>API:</b> API Testing, Postman</p>
-        <p><b>Tools:</b> Git, GitHub, Jira, VS Code</p>
-        <p><b>Mobile:</b> Appium, Android Testing</p>
-    </div>
-</section>
+        <div class="term" id="term">
+          <div class="term-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="title">playwright / sample run</span>
+            <button class="rerun" id="rerun" type="button">Re-run</button>
+          </div>
+          <div class="term-body">
+            <p class="cmd">npx playwright test</p>
+            <p class="dim">Running 6 tests</p>
+            <ul class="tests">
+              <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">lms <em>›</em> courses and role-based access</span></li>
+              <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">lms <em>›</em> examinations and certificates</span></li>
+              <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">ai-assistant <em>›</em> document comparison</span></li>
+              <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">command-wall <em>›</em> KPI filters and metrics</span></li>
+              <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">booking <em>›</em> doctor slots and appointments</span></li>
+              <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">homework <em>›</em> progress and reports</span></li>
+            </ul>
+            <p class="t-sum" id="t-sum" data-state="pass">6 passed</p>
+          </div>
+          <p class="term-note">Illustrative run. Each test name is a workflow I have tested on a real project.</p>
+        </div>
+      </div>
 
-<section>
-    <h2>Projects</h2>
-    <div class="card">
-        <h3>Playwright Automation Framework</h3>
-        <p>Automated web application test scenarios using Playwright and TypeScript.</p>
-        <p>Tools: Playwright, TypeScript, GitHub</p>
+      <div class="stats">
+        <div class="stat"><b>3.5</b><span>years in QA</span></div>
+        <div class="stat"><b>4</b><span>client and product projects</span></div>
+        <div class="stat"><b>2</b><span>companies, India and UK</span></div>
+        <div class="stat"><b>3</b><span>domains: EdTech, healthcare, AI</span></div>
+      </div>
     </div>
-    <div class="card">
-        <h3>Mobile Application Testing</h3>
-        <p>Performed Android application testing, functional testing and validation.</p>
-        <p>Tools: Appium, Android, Java, TestNG</p>
-    </div>
-    <div class="card">
-        <h3>Neon AI Command Wall KPI</h3>
-        <p>Worked on testing an enterprise AI platform with role-based access,
-        KPI dashboards and AI agent functionality.</p>
-        <p>Focus: Functional, Regression and UI Testing</p>
-    </div>
-</section>
+  </div>
 
-<section>
-    <h2>Experience</h2>
-    <div class="card">
-        <h3>Neon Education Ltd.</h3>
-        <p>QA Automation Engineer</p>
+  <div class="ticker">
+    <div class="ticker-view">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item hot">Playwright</span><span class="ticker-item hot">TypeScript</span><span class="ticker-item">JavaScript</span><span class="ticker-item">Page Object Model</span><span class="ticker-item">API testing</span><span class="ticker-item">SQL validation</span><span class="ticker-item">Regression</span><span class="ticker-item">Smoke</span><span class="ticker-item">Sanity</span><span class="ticker-item">End-to-end</span><span class="ticker-item">Git</span><span class="ticker-item">Jenkins</span><span class="ticker-item">Jira</span><span class="ticker-item">Agile / Scrum</span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span class="ticker-item hot">Playwright</span><span class="ticker-item hot">TypeScript</span><span class="ticker-item">JavaScript</span><span class="ticker-item">Page Object Model</span><span class="ticker-item">API testing</span><span class="ticker-item">SQL validation</span><span class="ticker-item">Regression</span><span class="ticker-item">Smoke</span><span class="ticker-item">Sanity</span><span class="ticker-item">End-to-end</span><span class="ticker-item">Git</span><span class="ticker-item">Jenkins</span><span class="ticker-item">Jira</span><span class="ticker-item">Agile / Scrum</span>
+        </div>
+      </div>
     </div>
-    <div class="card">
-        <h3>SageSurfer Online Services</h3>
-        <p>Software Test Engineer</p>
-    </div>
-</section>
+  </div>
 
-<section>
-    <h2>Contact</h2>
-    <p>Email: Add your professional email</p>
-    <p>LinkedIn: <a href="https://linkedin.com/in/shubham-kadam-00195b153/" style="color:#38bdf8;">My LinkedIn</a></p>
-    <p>GitHub: <a href="https://github.com/shubhamkadam1132" style="color:#38bdf8;">My GitHub</a></p>
-</section>
+  <section id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How I test</h2>
+        <p>A browser test finds an element, acts on it and checks the result. Watch one run, then see the workflow I follow from requirement to retest.</p>
+      </div>
+      <div class="demo">
+        <div class="browser">
+          <div class="b-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="url">sample-lms.test/courses</span>
+            <button class="replay" id="replay" type="button">Replay</button>
+          </div>
+          <div class="b-page" id="b-page" aria-hidden="true">
+            <div class="app-nav"><b>Sample LMS</b><span>Courses</span><span>Exams</span><span>Certificates</span></div>
+            <div class="course">
+              <div><h4>Aviation Safety Basics</h4><p>4 modules · self-paced</p></div>
+              <span class="enroll" id="enroll" data-state="done">Enrolled ✓</span>
+            </div>
+            <div class="toast" id="toast" data-show="true"><span>✓</span>Enrolled successfully</div>
+            <div class="course dim">
+              <div><h4>Regulatory Compliance</h4><p>3 modules · opens after enrollment</p></div>
+              <span class="enroll off">Locked</span>
+            </div>
+            <div class="hl" id="hl" data-show="false"><span>getByRole('button', { name: 'Enroll' })</span></div>
+            <div class="cursor" id="cursor" data-show="false"><svg viewBox="0 0 24 24"><path d="M4 3l15 8-6.5 1.8L9.5 19z"/></svg></div>
+          </div>
+        </div>
+        <div class="steps">
+          <h3>Test steps</h3>
+          <ol class="step-list" id="steps">
+            <li class="step" data-state="pass"><span class="mark">✓</span><div><code><span class="k">await</span> page.goto(<span class="s">'/courses'</span>);</code><small>Open the course list</small></div></li>
+            <li class="step" data-state="pass"><span class="mark">✓</span><div><code><span class="k">await</span> page.getByRole(<span class="s">'button'</span>, { name: <span class="s">'Enroll'</span> }).click();</code><small>Find the button by its role and click it</small></div></li>
+            <li class="step" data-state="pass"><span class="mark">✓</span><div><code><span class="k">await</span> expect(page.getByText(<span class="s">'Enrolled successfully'</span>)).toBeVisible();</code><small>Assert what the user should see</small></div></li>
+          </ol>
+          <p class="result" id="result" data-state="pass">1 passed</p>
+          <p class="steps-note">Illustrative example on a sample app.</p>
+        </div>
+      </div>
+
+      <div class="flow-head">
+        <h3>From requirement to retest</h3>
+        <p>The workflow I follow on a project. Defects are retested after each fix.</p>
+      </div>
+      <ol class="flow">
+        <li class="node" style="--i:0"><span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><b>Requirements</b><small>Review BRD and FSD</small></li>
+        <li class="node" style="--i:1"><span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg></span><b>Test cases</b><small>Scenarios and test cases</small></li>
+        <li class="node" style="--i:2"><span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/><path d="M13 6l-2 12"/></svg></span><b>Automation</b><small>Playwright with TypeScript</small></li>
+        <li class="node" style="--i:3"><span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><b>Execution</b><small>Functional and regression suites</small></li>
+        <li class="node" style="--i:4"><span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="14" rx="4" ry="5.5"/><path d="M9.5 8.5a2.5 2.5 0 015 0"/><path d="M3 11h5M16 11h5M4 19l4-2.5M20 19l-4-2.5M3 15h5M16 15h5"/></svg></span><b>Defects</b><small>Reported with clear steps</small></li>
+        <li class="node" style="--i:5"><span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 10-2.3 5.7"/><path d="M20 5v5h-5"/></svg></span><b>Retest</b><small>Verify after the fix</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="profile">
+    <div class="wrap profile">
+      <div class="sec-head">
+        <h2>Professional summary</h2>
+      </div>
+      <ul class="checks">
+        <li>3.5 years of experience in software testing across web-based and client/server applications, including manual and automation testing.</li>
+        <li>Hands-on experience developing and maintaining web UI automation using Playwright with TypeScript and the Playwright Test framework.</li>
+        <li>Prepare test scenarios, test cases and automation scripts, and execute functional, regression, integration, UI and end-to-end tests.</li>
+        <li>Working knowledge of Page Object Model (POM), reusable test components, test data handling, assertions, locators, waits and debugging in Playwright.</li>
+        <li>Exposure to API and database testing, SQL-based backend data validation, Git-based version control and CI execution workflows.</li>
+        <li>Worked on an AI-powered corporate assistant, a Learning Management System (LMS), KPI visualization, and healthcare appointment and education platforms.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Technical skills</h2>
+        <p>Highlighted skills are the core of my automation work.</p>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-group"><h3>Automation</h3><div class="tags"><span class="tag core">Playwright</span><span class="tag core">Playwright Test</span></div></div>
+        <div class="skill-group"><h3>Programming</h3><div class="tags"><span class="tag core">TypeScript</span><span class="tag">JavaScript</span></div></div>
+        <div class="skill-group"><h3>Framework and design</h3><div class="tags"><span class="tag core">Page Object Model (POM)</span><span class="tag">Reusable test functions</span><span class="tag">Data-driven test approach</span></div></div>
+        <div class="skill-group"><h3>Testing</h3><div class="tags"><span class="tag">Web UI</span><span class="tag">Functional</span><span class="tag">Regression</span><span class="tag">Integration</span><span class="tag">End-to-end</span><span class="tag">API</span><span class="tag">Smoke</span><span class="tag">Sanity</span><span class="tag">Compatibility</span><span class="tag">UAT</span></div></div>
+        <div class="skill-group"><h3>API and database</h3><div class="tags"><span class="tag">API validation</span><span class="tag">SQL queries</span><span class="tag">Backend data validation</span></div></div>
+        <div class="skill-group"><h3>Tools</h3><div class="tags"><span class="tag">Visual Studio Code</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jira</span><span class="tag">Jenkins</span></div></div>
+        <div class="skill-group"><h3>Web technologies</h3><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">XPath</span><span class="tag">JSON</span></div></div>
+        <div class="skill-group"><h3>Methodologies</h3><div class="tags"><span class="tag">Agile / Scrum</span><span class="tag">SDLC</span><span class="tag">STLC</span><span class="tag">Defect life cycle</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Professional experience</h2>
+      </div>
+      <div class="timeline">
+        <article class="job">
+          <div class="job-top"><h3>QA Automation Engineer</h3><time datetime="2024-11">Nov 2024 – Feb 2026</time></div>
+          <p class="where">Neon Edu Ltd, United Kingdom</p>
+          <ul class="checks">
+            <li>Reviewed business and functional requirements (BRD/FSD) and translated them into test scenarios, test cases and automation coverage.</li>
+            <li>Developed and maintained automated web UI test scripts using Playwright with TypeScript and Playwright Test.</li>
+            <li>Applied the Page Object Model (POM) to organize page-level locators and reusable actions for maintainable automation.</li>
+            <li>Validated key user workflows across the AI Corporate Assistant Platform and Learning Management System, including document-related features, user roles, courses, examinations and certificates.</li>
+            <li>Executed functional and regression test suites, analyzed failures, reported defects and performed retesting after fixes.</li>
+            <li>Used Git workflows, including branching and pull requests, to manage and review automation code.</li>
+            <li>Prepared test data and performed SQL-based checks to validate relevant backend data.</li>
+            <li>Worked with the team in an Agile environment and took part in requirement discussions, reviews and status updates.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-top"><h3>QA Analyst</h3><time datetime="2022-07">Jul 2022 – Aug 2024</time></div>
+          <p class="where">Sagesurfer Online Services, Pune</p>
+          <ul class="checks">
+            <li>Analyzed functional requirements and prepared test scenarios and test cases for web and client/server applications.</li>
+            <li>Performed manual functional, UI, integration, regression and compatibility testing; documented defects and tracked them through closure.</li>
+            <li>Contributed to web automation using Playwright and TypeScript, including test script development, execution and maintenance.</li>
+            <li>Validated application workflows, form submissions, user access and data displayed across application modules.</li>
+            <li>Used SQL queries to prepare and validate test data and check backend data integrity.</li>
+            <li>Took part in Scrum ceremonies, test case reviews and daily and weekly status reporting.</li>
+            <li>Used Git for source control and worked with developers and QA team members to investigate and resolve issues.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Project experience</h2>
+        <p>Four projects across EdTech, healthcare and AI. Select one to see what I tested.</p>
+      </div>
+      <div class="proj">
+        <div class="tablist" role="tablist" aria-label="Projects">
+          <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" type="button"><b>AI Assistant and LMS</b><small>Aero Nigeria · EdTech / AI</small></button>
+          <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" type="button"><b>Command Wall</b><small>Internal product · Healthcare / Enterprise</small></button>
+          <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" type="button"><b>Doctor Appointment Booking</b><small>MHAW, USA · Healthcare</small></button>
+          <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" type="button"><b>Homework Assignment System</b><small>Wayne State / Palo Alto University · EdTech</small></button>
+        </div>
+
+        <div>
+          <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <h3>AI Corporate Assistant Platform and Learning Management System (LMS)</h3>
+            <div class="panel-meta"><span class="chip">Client: Aero Nigeria</span><span class="chip">EdTech / AI</span></div>
+            <p class="desc">An AI-powered corporate assistant integrated with an LMS to support document generation, email drafting, document comparison, discussion summarization and web data extraction. The LMS supports aviation training, staff onboarding, regulatory compliance and learner progress tracking.</p>
+            <h4>What I did</h4>
+            <ul class="checks">
+              <li>Created and executed test cases for AI assistant workflows and LMS modules.</li>
+              <li>Automated selected web application workflows using Playwright with TypeScript.</li>
+              <li>Validated document generation, email drafting, document comparison, summaries and user interactions.</li>
+              <li>Tested LMS functionality covering courses, examinations, certificates and role-based access.</li>
+              <li>Performed functional, UI and regression testing and reported defects with clear reproduction steps.</li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+            <h3>Command Wall: KPI Visualization and Decision Intelligence Platform</h3>
+            <div class="panel-meta"><span class="chip">Client: Internal product</span><span class="chip">Healthcare / Enterprise</span></div>
+            <p class="desc">A KPI management and visualization platform that consolidates business metrics, displays performance trends and supports alerts, escalations and data-driven recommendations.</p>
+            <h4>What I did</h4>
+            <ul class="checks">
+              <li>Created and executed test cases based on functional specifications.</li>
+              <li>Performed UI, functional, retesting and regression testing for KPI dashboards and related workflows.</li>
+              <li>Validated displayed metrics, filters, visualizations and application behavior against expected results.</li>
+              <li>Used Git for version control and worked with the team on defect investigation and resolution.</li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+            <h3>Online Doctor Appointment Booking System</h3>
+            <div class="panel-meta"><span class="chip">Client: MHAW – Mental Health and Wellness, USA</span><span class="chip">Healthcare</span></div>
+            <p class="desc">An online appointment management system that lets patients search for doctors, view available slots and book appointments, while doctors manage appointment availability and patient records.</p>
+            <h4>What I did</h4>
+            <ul class="checks">
+              <li>Prepared and executed test cases for doctor search, appointment availability and booking workflows.</li>
+              <li>Performed functional and UI testing of patient-facing and doctor-facing features.</li>
+              <li>Validated appointment details and relevant data displayed within the application.</li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+            <h3>Homework Assignment System</h3>
+            <div class="panel-meta"><span class="chip">Client: Wayne State University / Palo Alto University, USA</span><span class="chip">EdTech</span></div>
+            <p class="desc">A homework assignment platform with self-goal features that lets teachers assign work, monitor student progress and review completion status through reports.</p>
+            <h4>What I did</h4>
+            <ul class="checks">
+              <li>Reviewed BRD and FSD documents and prepared test cases based on business requirements.</li>
+              <li>Tested assignment creation, progress tracking, completion status and reporting workflows.</li>
+              <li>Performed functional and regression testing and validated application behavior against expected results.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Playwright and TypeScript automation</h2>
+        <p>How I approach browser automation with Playwright Test.</p>
+      </div>
+      <div class="approach">
+        <div class="how"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><h3>Pick the right journeys</h3><p>Review application requirements and identify high-priority end-to-end user journeys suitable for browser automation.</p></div>
+        <div class="how"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/><path d="M13 6l-2 12"/></svg></span><h3>Write maintainable tests</h3><p>Wrote TypeScript tests with Playwright Test, using page locators, assertions and reusable page-object methods.</p></div>
+        <div class="how"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></span><h3>Keep the suite organized</h3><p>Organized test files and reusable methods to improve readability, maintainability and regression-suite coverage.</p></div>
+        <div class="how"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><h3>Own the test data</h3><p>Created and maintained test data and automated scenarios for navigation, form validation, user actions and expected UI results.</p></div>
+        <div class="how"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="14" rx="4" ry="5.5"/><path d="M9.5 8.5a2.5 2.5 0 015 0"/><path d="M3 11h5M16 11h5M4 19l4-2.5M20 19l-4-2.5M3 15h5M16 15h5"/></svg></span><h3>Debug failures locally</h3><p>Ran tests locally, analyzed failed results, debugged locator and synchronization issues, and updated scripts when application behavior changed.</p></div>
+        <div class="how"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M11 20V5M17 20v-10M3 20h18"/></svg></span><h3>Report with evidence</h3><p>Used Playwright reports, screenshots and traces to investigate failures and share execution results with the team.</p></div>
+      </div>
+      <div class="cmds">
+        <div class="cmd-row"><code id="cmd-1">npx playwright test</code><button class="copy" data-copy="cmd-1" type="button">Copy</button></div>
+        <div class="cmd-row"><code id="cmd-2">npx playwright show-report</code><button class="copy" data-copy="cmd-2" type="button">Copy</button></div>
+        <p class="cmds-note">Run the suite, then open the HTML report and use screenshots and traces to investigate failures.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Education and certification</h2>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Qualification</th><th>University / Board</th><th>Year</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>B.Tech</td><td>BATU, Lonere</td><td>2021</td><td>7.63 CGPA</td></tr>
+            <tr><td>Diploma in Mechanical Engineering (DME)</td><td>MSBTE</td><td>2018</td><td>59.80%</td></tr>
+            <tr><td>SSC</td><td>Pune Board</td><td>2014</td><td>71.60%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cert">
+        <strong>SelectorsHub Certification Program</strong>
+        <span>Certificate of completion, 17 Dec 2026</span>
+        <span class="ok">Completed</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Let's talk</h2>
+        <p>Open to Playwright automation and QA engineering roles in Pune or remote.</p>
+      </div>
+      <div class="contact">
+        <div class="c-row"><span class="c-label">Email</span><span class="c-val" id="c-email">shubhamkadam1132@gmail.com</span><button class="copy" data-copy="c-email" type="button">Copy</button></div>
+        <div class="c-row"><span class="c-label">Phone</span><span class="c-val" id="c-phone">7399689696</span><button class="copy" data-copy="c-phone" type="button">Copy</button></div>
+        <div class="c-row"><span class="c-label">Location</span><span class="c-val">Pune, Maharashtra</span></div>
+        <div class="c-row"><span class="c-label">LinkedIn</span><a class="c-val" href="https://linkedin.com/in/shubham-kadam-00195b153/" target="_blank" rel="noopener">linkedin.com/in/shubham-kadam-00195b153</a></div>
+        <div class="c-row"><span class="c-label">GitHub</span><a class="c-val" href="https://github.com/shubhamkadam1132" target="_blank" rel="noopener">github.com/shubhamkadam1132</a></div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-    <p>© 2026 Shubham Kadam | QA Automation Portfolio</p>
+  <div class="wrap">© 2026 Shubham Vishwas Kadam · Playwright Automation Engineer</div>
 </footer>
 
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* theme toggle */
+  var themeBtn = document.getElementById('theme');
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paintTheme() {
+    themeBtn.setAttribute('aria-pressed', String(isDark()));
+    themeBtn.querySelector('span').textContent = isDark() ? 'Dark' : 'Light';
+  }
+  try { var saved = localStorage.getItem('sk-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('sk-theme', next); } catch (e) {}
+    paintTheme();
+  });
+  paintTheme();
+
+  /* scroll progress */
+  var bar = document.getElementById('progress');
+  var ticking = false;
+  function updateBar() {
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var p = Math.min(1, Math.max(0, (window.scrollY || document.documentElement.scrollTop) / max));
+    bar.style.transform = 'scaleX(' + p + ')';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(updateBar); }
+  }, { passive: true });
+  updateBar();
+
+  /* section tracking in the nav */
+  var links = [].slice.call(document.querySelectorAll('.nav a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) {
+          a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id));
+        });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    [].slice.call(document.querySelectorAll('main section')).forEach(function (s) { io.observe(s); });
+  }
+
+  /* project tabs */
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t, false); });
+    t.addEventListener('keydown', function (e) {
+      var n = null, k = e.key;
+      if (k === 'ArrowDown' || k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      else if (k === 'ArrowUp' || k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (k === 'Home') n = tabs[0];
+      else if (k === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+
+  /* sample test run */
+  var rows = [].slice.call(document.querySelectorAll('#term .t-row'));
+  var sum = document.getElementById('t-sum');
+  var rerun = document.getElementById('rerun');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var step = reduce ? 0 : 420;
+  var timers = [];
+  function setRow(r, state) {
+    r.setAttribute('data-state', state);
+    r.querySelector('.mark').textContent = state === 'pass' ? '✓' : (state === 'run' ? '…' : '○');
+  }
+  function run() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    rows.forEach(function (r) { setRow(r, 'wait'); });
+    sum.textContent = 'Running…';
+    sum.setAttribute('data-state', 'run');
+    rerun.disabled = true;
+    rows.forEach(function (r, i) {
+      timers.push(setTimeout(function () { setRow(r, 'run'); }, i * step));
+      timers.push(setTimeout(function () { setRow(r, 'pass'); }, i * step + (reduce ? 0 : 300)));
+    });
+    timers.push(setTimeout(function () {
+      sum.textContent = rows.length + ' passed';
+      sum.setAttribute('data-state', 'pass');
+      rerun.disabled = false;
+    }, rows.length * step + (reduce ? 0 : 200)));
+  }
+  rerun.addEventListener('click', run);
+  if (!reduce) run();
+
+  /* browser demo */
+  var bPage = document.getElementById('b-page');
+  var cursor = document.getElementById('cursor');
+  var hl = document.getElementById('hl');
+  var enroll = document.getElementById('enroll');
+  var toast = document.getElementById('toast');
+  var steps = [].slice.call(document.querySelectorAll('#steps .step'));
+  var result = document.getElementById('result');
+  var replay = document.getElementById('replay');
+  var dTimers = [];
+  function later(fn, ms) { dTimers.push(setTimeout(fn, ms)); }
+  function setStep(i, state) {
+    steps[i].setAttribute('data-state', state);
+    steps[i].querySelector('.mark').textContent = state === 'pass' ? '✓' : (state === 'run' ? '…' : '○');
+  }
+  function showFinal() {
+    steps.forEach(function (_, i) { setStep(i, 'pass'); });
+    enroll.setAttribute('data-state', 'done');
+    enroll.textContent = 'Enrolled ✓';
+    toast.setAttribute('data-show', 'true');
+    hl.setAttribute('data-show', 'false');
+    cursor.setAttribute('data-show', 'false');
+    result.textContent = '1 passed';
+    result.setAttribute('data-state', 'pass');
+    replay.disabled = false;
+  }
+  function playDemo() {
+    dTimers.forEach(clearTimeout);
+    dTimers = [];
+    if (reduce) { showFinal(); return; }
+    steps.forEach(function (_, i) { setStep(i, 'wait'); });
+    enroll.setAttribute('data-state', 'idle');
+    enroll.textContent = 'Enroll';
+    toast.setAttribute('data-show', 'false');
+    hl.setAttribute('data-show', 'false');
+    cursor.setAttribute('data-show', 'false');
+    result.textContent = 'Running…';
+    result.setAttribute('data-state', 'run');
+    replay.disabled = true;
+    var pr = bPage.getBoundingClientRect();
+    var br = enroll.getBoundingClientRect();
+    var bx = br.left - pr.left, by = br.top - pr.top;
+    hl.style.left = (bx - 5) + 'px';
+    hl.style.top = (by - 5) + 'px';
+    hl.style.width = (br.width + 10) + 'px';
+    hl.style.height = (br.height + 10) + 'px';
+    hl.classList.toggle('flip', bx + br.width / 2 > pr.width / 2);
+    cursor.style.transition = 'none';
+    cursor.style.transform = 'translate(' + (pr.width * 0.12) + 'px,' + (pr.height * 0.82) + 'px)';
+    void cursor.offsetWidth;
+    cursor.style.transition = '';
+    later(function () { setStep(0, 'run'); }, 150);
+    later(function () { setStep(0, 'pass'); }, 800);
+    later(function () {
+      setStep(1, 'run');
+      cursor.setAttribute('data-show', 'true');
+      cursor.style.transform = 'translate(' + (bx + br.width * 0.55) + 'px,' + (by + br.height * 0.55) + 'px)';
+    }, 1000);
+    later(function () { hl.setAttribute('data-show', 'true'); }, 1950);
+    later(function () { enroll.setAttribute('data-state', 'press'); }, 2600);
+    later(function () {
+      enroll.setAttribute('data-state', 'done');
+      enroll.textContent = 'Enrolled ✓';
+      hl.setAttribute('data-show', 'false');
+      setStep(1, 'pass');
+    }, 2800);
+    later(function () { setStep(2, 'run'); toast.setAttribute('data-show', 'true'); }, 3100);
+    later(function () {
+      setStep(2, 'pass');
+      result.textContent = '1 passed';
+      result.setAttribute('data-state', 'pass');
+      replay.disabled = false;
+    }, 3800);
+    later(function () { cursor.setAttribute('data-show', 'false'); }, 4300);
+  }
+  replay.addEventListener('click', playDemo);
+  if ('IntersectionObserver' in window) {
+    var demoSeen = false;
+    new IntersectionObserver(function (en, ob) {
+      if (!demoSeen && en[0].isIntersecting) { demoSeen = true; ob.disconnect(); playDemo(); }
+    }, { threshold: 0.5 }).observe(bPage);
+  } else {
+    playDemo();
+  }
+
+  /* copy buttons */
+  [].slice.call(document.querySelectorAll('[data-copy]')).forEach(function (b) {
+    var target = document.getElementById(b.getAttribute('data-copy'));
+    var label = b.textContent;
+    function flash(msg) { b.textContent = msg; setTimeout(function () { b.textContent = label; }, 1800); }
+    function selectText() {
+      var r = document.createRange();
+      r.selectNodeContents(target);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    }
+    b.addEventListener('click', function () {
+      var text = target.textContent.trim();
+      try {
+        navigator.clipboard.writeText(text).then(
+          function () { flash('Copied'); },
+          function () { selectText(); flash('Selected'); }
+        );
+      } catch (e) { selectText(); flash('Selected'); }
+    });
+  });
+})();
+</script>
 </body>
 </html>
