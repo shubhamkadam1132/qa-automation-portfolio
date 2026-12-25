@@ -178,6 +178,7 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; let
 .job .where { color: var(--muted); margin-bottom: 14px; }
 
 /* cards and project panel */
+#projects .panel + .scene { margin-top: 32px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; min-width: 0; }
 .panel h3 { font-size: 1.3rem; margin-bottom: 10px; }
 .panel h4 { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 18px 0 10px; }
@@ -592,7 +593,7 @@ jobs:
         <li>Prepare test scenarios, test cases and automation scripts, and execute functional, regression, integration, UI and end-to-end tests.</li>
         <li>Working knowledge of Page Object Model (POM), reusable test components, test data handling, assertions, locators, waits and debugging in Playwright.</li>
         <li>Exposure to API and database testing, SQL-based backend data validation, Git-based version control and CI execution workflows.</li>
-        <li>Worked on an AI-powered corporate assistant, a Learning Management System (LMS) with document, email and summary features.</li>
+        <li>Worked on an AI-powered corporate assistant, a Learning Management System (LMS) with document, email and summary features, KPI visualization, and healthcare appointment and education platforms.</li>
       </ul></div>
     </div>
   </section>
@@ -654,7 +655,7 @@ jobs:
   </section>
 
   <section id="projects"><div class="wrap">
-<div class="sec-head"><h2>AI project</h2><p>Testing an AI assistant that writes, compares and summarizes.</p></div>
+<div class="sec-head"><h2>Projects</h2><p>Four projects across EdTech, healthcare and AI.</p></div>
 <div class="scene"><svg class="art" viewBox="0 0 800 150" role="img" aria-label="Animated pipeline: prompt, AI assistant, checks, report">
 <path class="wire" d="M150 75 H240 M390 75 H455 M605 75 H665"/>
 <rect class="box" x="10" y="45" width="140" height="60" rx="12"/><text x="55" y="80">Prompt</text><rect class="box" x="240" y="30" width="150" height="90" rx="18"/><circle class="hi blink" cx="285" cy="65" r="8"/><circle class="hi blink" cx="345" cy="65" r="8" style="--d:.4s"/><text x="272" y="103">AI assistant</text><rect class="box" x="455" y="45" width="150" height="60" rx="12"/><text x="495" y="80">Checks ✓</text><rect class="box" x="665" y="45" width="125" height="60" rx="12"/><text x="702" y="80">Report</text>
@@ -666,6 +667,40 @@ jobs:
 <h4>Testing approach</h4><p class="desc">Test cases for each assistant workflow and LMS module, selected web journeys automated, then functional, UI and regression runs.</p>
 <h4>Key scenarios</h4><p class="desc">Document generation and comparison, email drafting, summaries, courses, examinations, certificates and role-based access.</p>
 <h4>What I did</h4><ul class="checks"><li>Created and executed test cases for AI assistant workflows and LMS modules.</li><li>Automated selected web workflows using Playwright with TypeScript.</li><li>Validated document generation, email drafting, document comparison, summaries and user interactions.</li><li>Tested courses, examinations, certificates and role-based access.</li><li>Performed functional, UI and regression testing and reported defects with clear steps.</li></ul></div>
+<div class="scene"><svg class="art" viewBox="0 0 840 120" role="img" aria-label="Animated flow of KPI testing"><path class="wire" d="M90 60 H750"/><circle class="am" r="7"><animateMotion dur="4s" repeatCount="indefinite" path="M90 60 H750"/></circle><rect class="box" x="20" y="30" width="140" height="60" rx="12"/><text x="90" y="65" text-anchor="middle">KPI data</text><rect class="box" x="240" y="30" width="140" height="60" rx="12"/><text x="310" y="65" text-anchor="middle">Filters</text><rect class="box" x="460" y="30" width="140" height="60" rx="12"/><text x="530" y="65" text-anchor="middle">Charts</text><rect class="box" x="680" y="30" width="140" height="60" rx="12"/><text x="750" y="65" text-anchor="middle">Alerts</text></svg></div>
+<div class="panel">
+            <h3>Command Wall: KPI Visualization and Decision Intelligence Platform</h3>
+            <div class="panel-meta"><span class="chip">Client: Internal product</span><span class="chip">Healthcare / Enterprise</span></div>
+            <p class="desc">A KPI management and visualization platform that consolidates business metrics, displays performance trends and supports alerts, escalations and data-driven recommendations.</p>
+            <h4>What I did</h4>
+            <ul class="checks">
+              <li>Created and executed test cases based on functional specifications.</li>
+              <li>Performed UI, functional, retesting and regression testing for KPI dashboards and related workflows.</li>
+              <li>Validated displayed metrics, filters, visualizations and application behavior against expected results.</li>
+              <li>Used Git for version control and worked with the team on defect investigation and resolution.</li>
+            </ul></div>
+<div class="scene"><svg class="art" viewBox="0 0 840 120" role="img" aria-label="Animated flow of appointment booking"><path class="wire" d="M90 60 H750"/><circle class="am" r="7"><animateMotion dur="4s" repeatCount="indefinite" path="M90 60 H750"/></circle><rect class="box" x="20" y="30" width="140" height="60" rx="12"/><text x="90" y="65" text-anchor="middle">Find doctor</text><rect class="box" x="240" y="30" width="140" height="60" rx="12"/><text x="310" y="65" text-anchor="middle">Pick slot</text><rect class="box" x="460" y="30" width="140" height="60" rx="12"/><text x="530" y="65" text-anchor="middle">Book</text><rect class="box" x="680" y="30" width="140" height="60" rx="12"/><text x="750" y="65" text-anchor="middle">Confirm</text></svg></div>
+<div class="panel">
+            <h3>Online Doctor Appointment Booking System</h3>
+            <div class="panel-meta"><span class="chip">Client: MHAW – Mental Health and Wellness, USA</span><span class="chip">Healthcare</span></div>
+            <p class="desc">An online appointment management system that lets patients search for doctors, view available slots and book appointments, while doctors manage appointment availability and patient records.</p>
+            <h4>What I did</h4>
+            <ul class="checks">
+              <li>Prepared and executed test cases for doctor search, appointment availability and booking workflows.</li>
+              <li>Performed functional and UI testing of patient-facing and doctor-facing features.</li>
+              <li>Validated appointment details and relevant data displayed within the application.</li>
+            </ul></div>
+<div class="scene"><svg class="art" viewBox="0 0 840 120" role="img" aria-label="Animated flow of homework tracking"><path class="wire" d="M90 60 H750"/><circle class="am" r="7"><animateMotion dur="4s" repeatCount="indefinite" path="M90 60 H750"/></circle><rect class="box" x="20" y="30" width="140" height="60" rx="12"/><text x="90" y="65" text-anchor="middle">Assign</text><rect class="box" x="240" y="30" width="140" height="60" rx="12"/><text x="310" y="65" text-anchor="middle">Progress</text><rect class="box" x="460" y="30" width="140" height="60" rx="12"/><text x="530" y="65" text-anchor="middle">Complete</text><rect class="box" x="680" y="30" width="140" height="60" rx="12"/><text x="750" y="65" text-anchor="middle">Report</text></svg></div>
+<div class="panel">
+            <h3>Homework Assignment System</h3>
+            <div class="panel-meta"><span class="chip">Client: Wayne State University / Palo Alto University, USA</span><span class="chip">EdTech</span></div>
+            <p class="desc">A homework assignment platform with self-goal features that lets teachers assign work, monitor student progress and review completion status through reports.</p>
+            <h4>What I did</h4>
+            <ul class="checks">
+              <li>Reviewed BRD and FSD documents and prepared test cases based on business requirements.</li>
+              <li>Tested assignment creation, progress tracking, completion status and reporting workflows.</li>
+              <li>Performed functional and regression testing and validated application behavior against expected results.</li>
+            </ul></div>
 </div></section>
 
 <section id="approach"><div class="wrap">
