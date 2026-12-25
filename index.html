@@ -1,18 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>
-:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;padding:0}
-[hidden]{display:none!important}
-</style>
-<title>Shubham Kadam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubham Kadam | QA Automation Engineer</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shubham Kadam | QA Automation Engineer">
+<meta property="og:description" content="Playwright and TypeScript automation, API testing and CI/CD.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233447F5'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E">
 <meta name="description" content="Portfolio and online CV of Shubham Vishwas Kadam, Playwright Automation Engineer and QA Engineer based in Pune, Maharashtra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: sticky bar with scroll progress and section tracking. Hero pairs the name with a live Playwright run; projects open as tabs; experience runs as a timeline. */
 :root {
@@ -32,9 +31,9 @@ body{margin:0;padding:0}
   --term-line: rgba(255, 255, 255, 0.14);
   --term-pass: #5FE08F;
   --term-run: #FFD166;
-  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -178,23 +177,18 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; let
 .job-top time { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; }
 .job .where { color: var(--muted); margin-bottom: 14px; }
 
-/* projects */
-.proj { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: start; }
-.tablist { display: grid; gap: 8px; min-width: 0; }
-.tab { text-align: left; font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; cursor: pointer; display: grid; gap: 2px; transition: border-color 0.15s ease, background 0.15s ease; }
-.tab:hover { border-color: var(--accent); }
-.tab b { font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; }
-.tab small { color: var(--muted); font-size: 0.8rem; }
-.tab[aria-selected="true"] { background: var(--surface); border-color: var(--accent); box-shadow: 0 10px 24px -18px var(--accent); }
-.tab[aria-selected="true"] b { color: var(--accent); }
+/* cards and project panel */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; min-width: 0; }
 .panel h3 { font-size: 1.3rem; margin-bottom: 10px; }
+.panel h4 { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 18px 0 10px; }
 .panel-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .chip { font-family: var(--font-mono); font-size: 0.74rem; padding: 2px 10px; border-radius: 4px; background: var(--surface-2); color: var(--muted); }
-.panel .desc { color: var(--muted); margin-bottom: 18px; }
-.panel h4 { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.panel .desc { color: var(--muted); }
+.layers { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 8px; }
+.layers li { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 4px 16px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.layers span { color: var(--muted); }
+@media (max-width: 640px) { .layers li { grid-template-columns: minmax(0, 1fr); } }
 
-/* approach */
 .approach { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
 .how { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; min-width: 0; transition: transform 0.15s ease, border-color 0.15s ease; }
 .how:hover { transform: translateY(-3px); border-color: var(--accent); }
@@ -347,9 +341,6 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .profile { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .proj { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .tablist { display: flex; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
-  .tab { flex: none; max-width: 240px; }
 }
 @media (max-width: 640px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -360,9 +351,29 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .tag, .how, .tab { transition: none; }
+  .btn, .tag, .how { transition: none; }
   .btn:hover, .tag:hover, .how:hover { transform: none; }
 }
+
+body{margin:0}
+.scene{background:var(--term-bg);border-radius:18px;padding:12px;min-width:0;margin-bottom:16px}
+svg.art{display:block;width:100%;height:auto;font-family:var(--font-mono)}
+.art .box{fill:#1A2042;stroke:#8F9CFF;stroke-width:2}
+.art .bar{fill:#3A4380}.art .hi{fill:#8F9CFF}.art .am{fill:#FFD166}
+.art text{fill:#DDE2FF;font-size:13px}
+.art .wire{fill:none;stroke:#8F9CFF;stroke-width:2;stroke-dasharray:6 8;animation:flow 1s linear infinite}
+.art .tap{fill:none;stroke:#FFD166;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:tap 2s ease-out infinite}
+.art .scan{fill:#8F9CFF;opacity:.35;animation:scan 3s ease-in-out infinite alternate}
+.art .blink{animation:blink 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes flow{to{stroke-dashoffset:-14}}
+@keyframes tap{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+@keyframes scan{to{transform:translateY(150px)}}
+@keyframes blink{50%{opacity:.35}}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:center}
+.split>*{min-width:0}
+pre.code{background:var(--term-bg);color:var(--term-fg);border-radius:12px;padding:16px;overflow-x:auto;font:0.78rem/1.6 var(--font-mono);margin:18px 0 0}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.art *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -370,16 +381,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
 <header class="site-header">
   <div class="wrap head-inner">
     <a class="brand" href="#top">Shubham<span>.</span>Kadam</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#demo">How I test</a>
-      <a href="#profile">Profile</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#approach">Playwright</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <nav class="nav" aria-label="Sections"><a href="#profile">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#approach">Framework</a><a href="#ai">AI testing</a><a href="#contact">Contact</a></nav>
     <button class="theme-btn" id="theme" type="button" aria-pressed="false">Theme: <span>Dark</span></button>
   </div>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -390,12 +392,12 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="eyebrow">Playwright Automation Engineer | QA Engineer</p>
+          <p class="eyebrow">QA Automation Engineer | Software Test Engineer</p>
           <h1>Shubham Vishwas Kadam</h1>
           <p class="lede">QA Automation Engineer with 3.5 years of experience testing web-based and client/server applications, manually and with Playwright and TypeScript. Pune, Maharashtra.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#projects">See my projects</a>
-            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+            <a class="btn btn-primary" href="Shubham-Kadam-Resume.pdf" download>Download resume</a>
+            <a class="btn btn-ghost" href="#projects">View projects</a>
           </div>
           <div class="hero-links">
             <a href="https://github.com/shubhamkadam1132" target="_blank" rel="noopener">GitHub</a>
@@ -403,7 +405,16 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
           </div>
         </div>
 
-        <div class="term" id="term">
+        <div>
+<div class="scene"><svg class="art" viewBox="0 0 480 270" role="img" aria-label="Animated diagram: tests run on a browser, a phone and an API">
+<rect class="box" x="10" y="20" width="200" height="140" rx="10"/><circle class="am" cx="26" cy="36" r="4"/><circle class="hi" cx="40" cy="36" r="4"/>
+<rect class="bar" x="28" y="58" width="150" height="10" rx="5"/><rect class="bar" x="28" y="78" width="110" height="10" rx="5"/><rect class="hi" x="28" y="112" width="80" height="26" rx="6"/><circle class="tap" cx="68" cy="125" r="18"/><text x="60" y="180">Web UI</text>
+<rect class="box" x="370" y="10" width="96" height="170" rx="18"/><rect class="bar" x="400" y="20" width="36" height="6" rx="3"/><rect class="bar" x="384" y="46" width="68" height="34" rx="6"/><rect class="bar" x="384" y="90" width="68" height="34" rx="6"/><rect class="hi" x="384" y="138" width="68" height="22" rx="6"/><circle class="tap" cx="418" cy="149" r="17"/><text x="380" y="198">Mobile web</text>
+<rect class="box" x="175" y="205" width="130" height="55" rx="10"/><text x="212" y="238">API 200</text><circle class="hi blink" cx="192" cy="233" r="5"/>
+<path class="wire" d="M210 90 H250 V70 H370"/><path class="wire" d="M120 160 V232 H175"/><path class="wire" d="M370 130 H330 V232 H305"/>
+<circle class="am" r="6"><animateMotion dur="2.5s" repeatCount="indefinite" path="M210 90 H250 V70 H370"/></circle>
+</svg></div>
+<div class="term" id="term">
           <div class="term-bar">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="title">playwright / sample run</span>
@@ -416,21 +427,18 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
               <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">lms <em>›</em> courses and role-based access</span></li>
               <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">lms <em>›</em> examinations and certificates</span></li>
               <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">ai-assistant <em>›</em> document comparison</span></li>
-              <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">command-wall <em>›</em> KPI filters and metrics</span></li>
-              <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">booking <em>›</em> doctor slots and appointments</span></li>
-              <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">homework <em>›</em> progress and reports</span></li>
+              <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">api <em>›</em> response status and body</span></li>
+              <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">mobile <em>›</em> phone viewport sign-in</span></li>
+              <li class="t-row" data-state="pass"><span class="mark">✓</span><span class="name">ai-assistant <em>›</em> summaries and email drafts</span></li>
             </ul>
             <p class="t-sum" id="t-sum" data-state="pass">6 passed</p>
           </div>
-          <p class="term-note">Illustrative run. Each test name is a workflow I have tested on a real project.</p>
-        </div>
+          <p class="term-note">Illustrative sample run.</p>
+        </div></div>
       </div>
 
       <div class="stats">
-        <div class="stat"><b>3.5</b><span>years in QA</span></div>
-        <div class="stat"><b>4</b><span>client and product projects</span></div>
-        <div class="stat"><b>2</b><span>companies, India and UK</span></div>
-        <div class="stat"><b>3</b><span>domains: EdTech, healthcare, AI</span></div>
+<div class="stat"><b>3.5</b><span>years in QA</span></div><div class="stat"><b>2</b><span>companies, India and UK</span></div><div class="stat"><b>UI + API</b><span>manual and automated</span></div><div class="stat"><b>AI</b><span>assistant platform tested</span></div>
       </div>
     </div>
   </div>
@@ -439,10 +447,10 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
     <div class="ticker-view">
       <div class="ticker-track">
         <div class="ticker-group">
-          <span class="ticker-item hot">Playwright</span><span class="ticker-item hot">TypeScript</span><span class="ticker-item">JavaScript</span><span class="ticker-item">Page Object Model</span><span class="ticker-item">API testing</span><span class="ticker-item">SQL validation</span><span class="ticker-item">Regression</span><span class="ticker-item">Smoke</span><span class="ticker-item">Sanity</span><span class="ticker-item">End-to-end</span><span class="ticker-item">Git</span><span class="ticker-item">Jenkins</span><span class="ticker-item">Jira</span><span class="ticker-item">Agile / Scrum</span>
+          <span class="ticker-item hot">Playwright</span><span class="ticker-item hot">TypeScript</span><span class="ticker-item">JavaScript</span><span class="ticker-item">Page Object Model</span><span class="ticker-item">Selenium</span><span class="ticker-item">API testing</span><span class="ticker-item">Postman</span><span class="ticker-item">Mobile web</span><span class="ticker-item">AI testing</span><span class="ticker-item">SQL validation</span><span class="ticker-item">Regression</span><span class="ticker-item">Smoke</span><span class="ticker-item">Sanity</span><span class="ticker-item">End-to-end</span><span class="ticker-item">Git</span><span class="ticker-item">Jenkins</span><span class="ticker-item">Jira</span><span class="ticker-item">GitHub Actions</span><span class="ticker-item">MantisBT</span><span class="ticker-item">Agile / Scrum</span>
         </div>
         <div class="ticker-group" aria-hidden="true">
-          <span class="ticker-item hot">Playwright</span><span class="ticker-item hot">TypeScript</span><span class="ticker-item">JavaScript</span><span class="ticker-item">Page Object Model</span><span class="ticker-item">API testing</span><span class="ticker-item">SQL validation</span><span class="ticker-item">Regression</span><span class="ticker-item">Smoke</span><span class="ticker-item">Sanity</span><span class="ticker-item">End-to-end</span><span class="ticker-item">Git</span><span class="ticker-item">Jenkins</span><span class="ticker-item">Jira</span><span class="ticker-item">Agile / Scrum</span>
+          <span class="ticker-item hot">Playwright</span><span class="ticker-item hot">TypeScript</span><span class="ticker-item">JavaScript</span><span class="ticker-item">Page Object Model</span><span class="ticker-item">Selenium</span><span class="ticker-item">API testing</span><span class="ticker-item">Postman</span><span class="ticker-item">Mobile web</span><span class="ticker-item">AI testing</span><span class="ticker-item">SQL validation</span><span class="ticker-item">Regression</span><span class="ticker-item">Smoke</span><span class="ticker-item">Sanity</span><span class="ticker-item">End-to-end</span><span class="ticker-item">Git</span><span class="ticker-item">Jenkins</span><span class="ticker-item">Jira</span><span class="ticker-item">GitHub Actions</span><span class="ticker-item">MantisBT</span><span class="ticker-item">Agile / Scrum</span>
         </div>
       </div>
     </div>
@@ -503,19 +511,89 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
     </div>
   </section>
 
-  <section id="profile">
+  <section id="mobile"><div class="wrap split">
+<div><div class="sec-head"><h2>Mobile web automation</h2><p>Playwright runs the same tests with phone screen sizes and touch through device emulation.</p></div>
+<pre class="code" tabindex="0" aria-label="Code example">import { test, expect, devices } from '@playwright/test';
+
+test.use({ ...devices['Pixel 7'] });
+
+test('menu opens on a phone', async ({ page }) => {
+  await page.goto('https://example.com');
+  await page.getByRole('button', { name: 'Menu' }).tap();
+  await expect(page.getByRole('navigation')).toBeVisible();
+});</pre></div>
+<div class="scene"><svg class="art" viewBox="0 0 420 340" role="img" aria-label="Animated phones being tapped and scanned by tests">
+<rect class="box" x="50" y="20" width="140" height="290" rx="26"/><rect class="box" x="235" y="45" width="130" height="260" rx="24"/>
+<rect class="bar" x="95" y="34" width="50" height="8" rx="4"/><rect class="bar" x="68" y="66" width="104" height="48" rx="8"/><rect class="bar" x="68" y="126" width="104" height="48" rx="8"/><rect class="hi" x="68" y="240" width="104" height="34" rx="9"/><circle class="tap" cx="120" cy="257" r="26"/>
+<rect class="bar" x="252" y="80" width="96" height="80" rx="8"/><rect class="bar" x="252" y="174" width="96" height="14" rx="7"/><rect class="bar" x="252" y="198" width="70" height="14" rx="7"/><rect class="am blink" x="252" y="246" width="96" height="30" rx="8"/>
+<rect class="scan" x="60" y="62" width="120" height="6" rx="3"/><rect class="scan" x="245" y="80" width="110" height="6" rx="3" style="animation-delay:-1.5s"/>
+<text x="90" y="332">Pixel 7</text><text x="272" y="332">iPhone 14</text></svg></div>
+</div></section>
+
+<section id="api"><div class="wrap split">
+<div class="scene"><svg class="art" viewBox="0 0 420 300" role="img" aria-label="Animated request and response between a test and a server">
+<rect class="box" x="15" y="100" width="100" height="90" rx="12"/><text x="49" y="150">Test</text>
+<rect class="box" x="305" y="70" width="100" height="150" rx="12"/><rect class="bar" x="320" y="90" width="70" height="24" rx="4"/><rect class="bar" x="320" y="124" width="70" height="24" rx="4"/><rect class="bar" x="320" y="158" width="70" height="24" rx="4"/><circle class="hi blink" cx="330" cy="102" r="4"/><circle class="hi blink" cx="330" cy="136" r="4" style="--d:.6s"/><circle class="am blink" cx="330" cy="170" r="4" style="--d:1.2s"/><text x="334" y="208">API</text>
+<path class="wire" d="M115 120 C190 60 240 60 305 110"/><path class="wire" d="M305 180 C240 240 190 240 115 170"/>
+<circle class="am" r="8"><animateMotion dur="2s" repeatCount="indefinite" path="M115 120 C190 60 240 60 305 110"/></circle><circle class="hi" r="8"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M305 180 C240 240 190 240 115 170"/></circle>
+<text x="180" y="50">POST /login</text><text x="185" y="260">200 OK</text></svg></div>
+<div><div class="sec-head"><h2>API testing, manual and automated</h2><p>Manual checks in Postman, then repeatable checks with Playwright's request fixture.</p></div>
+<ul class="checks"><li><b>Manual:</b> status codes, response body, headers, authentication and negative cases.</li><li><b>Automated:</b> assertions on status and JSON, run along with UI tests.</li><li><b>Data:</b> SQL checks that the backend saved what the API returned.</li></ul>
+<pre class="code" tabindex="0" aria-label="Code example">test('login returns a token', async ({ request }) => {
+  const res = await request.post('/api/login', {
+    data: { user: 'demo', password: process.env.PASS },
+  });
+  expect(res.status()).toBe(200);
+  expect(await res.json()).toHaveProperty('token');
+});</pre></div>
+</div></section>
+
+<section id="cicd"><div class="wrap">
+<div class="sec-head"><h2>CI/CD and release checks</h2><p>Tests run in the pipeline on each change, and the release goes ahead only when they pass.</p></div>
+<div class="scene"><svg class="art" viewBox="0 0 680 120" role="img" aria-label="Animated pipeline from Git push to build, test, report and deploy"><path class="wire" d="M62 60 H602"/><circle class="am" r="7"><animateMotion dur="5s" repeatCount="indefinite" path="M62 60 H602"/></circle><rect class="box" x="8" y="32" width="108" height="56" rx="12" style="--d:0.0s"/><text x="62.0" y="65" text-anchor="middle">Git push</text><rect class="box" x="143" y="32" width="108" height="56" rx="12" style="--d:0.4s"/><text x="197.0" y="65" text-anchor="middle">Build</text><rect class="box" x="278" y="32" width="108" height="56" rx="12" style="--d:0.8s"/><text x="332.0" y="65" text-anchor="middle">Test</text><rect class="box" x="413" y="32" width="108" height="56" rx="12" style="--d:1.2s"/><text x="467.0" y="65" text-anchor="middle">Report</text><rect class="box" x="548" y="32" width="108" height="56" rx="12" style="--d:1.6s"/><text x="602.0" y="65" text-anchor="middle">Deploy</text></svg></div>
+<div class="split"><div><h3>GitHub Actions</h3><pre class="code" tabindex="0" aria-label="Code example">name: playwright
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test</pre></div>
+<div><h3>Jenkins</h3><pre class="code" tabindex="0" aria-label="Code example">pipeline {
+  agent any
+  stages {
+    stage('Install') { steps { sh 'npm ci' } }
+    stage('Test') { steps { sh 'npx playwright test' } }
+  }
+  post {
+    always { archiveArtifacts 'playwright-report/**' }
+  }
+}</pre></div></div>
+</div></section>
+
+<section id="tracking"><div class="wrap">
+<div class="sec-head"><h2>Defect tracking and reporting</h2><p>Jira and MantisBT for logging defects with steps and evidence, then following each one to closure.</p></div>
+<div class="scene"><svg class="art" viewBox="0 0 814 100" role="img" aria-label="Animated bug life cycle from logged to closed"><path class="wire" d="M73 50 H745"/><circle class="am" r="7"><animateMotion dur="6s" repeatCount="indefinite" path="M73 50 H745"/></circle><rect class="box" x="8" y="22" width="130" height="56" rx="12" style="--d:0.0s"/><text x="73.0" y="55" text-anchor="middle">Bug logged</text><rect class="box" x="176" y="22" width="130" height="56" rx="12" style="--d:0.4s"/><text x="241.0" y="55" text-anchor="middle">Assigned</text><rect class="box" x="344" y="22" width="130" height="56" rx="12" style="--d:0.8s"/><text x="409.0" y="55" text-anchor="middle">Fixed</text><rect class="box" x="512" y="22" width="130" height="56" rx="12" style="--d:1.2s"/><text x="577.0" y="55" text-anchor="middle">Retest</text><rect class="box" x="680" y="22" width="130" height="56" rx="12" style="--d:1.6s"/><text x="745.0" y="55" text-anchor="middle">Closed</text></svg></div>
+<div class="approach"><div class="how"><h3>Jira</h3><p>Defects, priority, sprint boards and status updates.</p></div><div class="how"><h3>MantisBT</h3><p>Bug reports with severity, reproduction steps and attachments.</p></div><div class="how"><h3>Playwright report</h3><p>HTML report, screenshots and traces attached to each failure.</p></div></div>
+</div></section>
+
+<section id="profile">
     <div class="wrap profile">
       <div class="sec-head">
-        <h2>Professional summary</h2>
+        <h2>About me</h2>
       </div>
+      <div><p>I test web and client/server applications, manually first to understand the behaviour, then with Playwright and TypeScript for the journeys worth repeating. I am interested in AI-assisted testing and review what it generates before it joins a suite.</p><br>
       <ul class="checks">
         <li>3.5 years of experience in software testing across web-based and client/server applications, including manual and automation testing.</li>
         <li>Hands-on experience developing and maintaining web UI automation using Playwright with TypeScript and the Playwright Test framework.</li>
         <li>Prepare test scenarios, test cases and automation scripts, and execute functional, regression, integration, UI and end-to-end tests.</li>
         <li>Working knowledge of Page Object Model (POM), reusable test components, test data handling, assertions, locators, waits and debugging in Playwright.</li>
         <li>Exposure to API and database testing, SQL-based backend data validation, Git-based version control and CI execution workflows.</li>
-        <li>Worked on an AI-powered corporate assistant, a Learning Management System (LMS), KPI visualization, and healthcare appointment and education platforms.</li>
-      </ul>
+        <li>Worked on an AI-powered corporate assistant, a Learning Management System (LMS) with document, email and summary features.</li>
+      </ul></div>
     </div>
   </section>
 
@@ -526,14 +604,14 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
         <p>Highlighted skills are the core of my automation work.</p>
       </div>
       <div class="skill-grid">
-        <div class="skill-group"><h3>Automation</h3><div class="tags"><span class="tag core">Playwright</span><span class="tag core">Playwright Test</span></div></div>
-        <div class="skill-group"><h3>Programming</h3><div class="tags"><span class="tag core">TypeScript</span><span class="tag">JavaScript</span></div></div>
-        <div class="skill-group"><h3>Framework and design</h3><div class="tags"><span class="tag core">Page Object Model (POM)</span><span class="tag">Reusable test functions</span><span class="tag">Data-driven test approach</span></div></div>
-        <div class="skill-group"><h3>Testing</h3><div class="tags"><span class="tag">Web UI</span><span class="tag">Functional</span><span class="tag">Regression</span><span class="tag">Integration</span><span class="tag">End-to-end</span><span class="tag">API</span><span class="tag">Smoke</span><span class="tag">Sanity</span><span class="tag">Compatibility</span><span class="tag">UAT</span></div></div>
-        <div class="skill-group"><h3>API and database</h3><div class="tags"><span class="tag">API validation</span><span class="tag">SQL queries</span><span class="tag">Backend data validation</span></div></div>
-        <div class="skill-group"><h3>Tools</h3><div class="tags"><span class="tag">Visual Studio Code</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jira</span><span class="tag">Jenkins</span></div></div>
-        <div class="skill-group"><h3>Web technologies</h3><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">XPath</span><span class="tag">JSON</span></div></div>
-        <div class="skill-group"><h3>Methodologies</h3><div class="tags"><span class="tag">Agile / Scrum</span><span class="tag">SDLC</span><span class="tag">STLC</span><span class="tag">Defect life cycle</span></div></div>
+<div class="skill-group"><h3>Automation</h3><div class="tags"><span class="tag core">Playwright</span><span class="tag core">TypeScript</span><span class="tag">Appium</span><span class="tag">Selenium</span><span class="tag">JavaScript</span><span class="tag">Page Object Model</span></div></div>
+<div class="skill-group"><h3>Manual testing</h3><div class="tags"><span class="tag">Functional</span><span class="tag">Regression</span><span class="tag">Smoke</span><span class="tag">Sanity</span><span class="tag">UI</span><span class="tag">Integration</span><span class="tag">UAT</span></div></div>
+<div class="skill-group"><h3>API and database</h3><div class="tags"><span class="tag core">Postman</span><span class="tag">REST API</span><span class="tag">SQL validation</span></div></div>
+<div class="skill-group"><h3>Performance</h3><div class="tags"><span class="tag">JMeter</span></div></div>
+<div class="skill-group"><h3>CI/CD</h3><div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Jenkins</span></div></div>
+<div class="skill-group"><h3>Version control</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span></div></div>
+<div class="skill-group"><h3>AI testing</h3><div class="tags"><span class="tag">Playwright MCP</span><span class="tag">Playwright agents</span><span class="tag">AI-assisted automation</span></div></div>
+<div class="skill-group"><h3>Tools</h3><div class="tags"><span class="tag">Jira</span><span class="tag">MantisBT</span><span class="tag">VS Code</span></div></div>
       </div>
     </div>
   </section>
@@ -575,94 +653,32 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
     </div>
   </section>
 
-  <section id="projects">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Project experience</h2>
-        <p>Four projects across EdTech, healthcare and AI. Select one to see what I tested.</p>
-      </div>
-      <div class="proj">
-        <div class="tablist" role="tablist" aria-label="Projects">
-          <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" type="button"><b>AI Assistant and LMS</b><small>Aero Nigeria · EdTech / AI</small></button>
-          <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" type="button"><b>Command Wall</b><small>Internal product · Healthcare / Enterprise</small></button>
-          <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" type="button"><b>Doctor Appointment Booking</b><small>MHAW, USA · Healthcare</small></button>
-          <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" type="button"><b>Homework Assignment System</b><small>Wayne State / Palo Alto University · EdTech</small></button>
-        </div>
+  <section id="projects"><div class="wrap">
+<div class="sec-head"><h2>AI project</h2><p>Testing an AI assistant that writes, compares and summarizes.</p></div>
+<div class="scene"><svg class="art" viewBox="0 0 800 150" role="img" aria-label="Animated pipeline: prompt, AI assistant, checks, report">
+<path class="wire" d="M150 75 H240 M390 75 H455 M605 75 H665"/>
+<rect class="box" x="10" y="45" width="140" height="60" rx="12"/><text x="55" y="80">Prompt</text><rect class="box" x="240" y="30" width="150" height="90" rx="18"/><circle class="hi blink" cx="285" cy="65" r="8"/><circle class="hi blink" cx="345" cy="65" r="8" style="--d:.4s"/><text x="272" y="103">AI assistant</text><rect class="box" x="455" y="45" width="150" height="60" rx="12"/><text x="495" y="80">Checks ✓</text><rect class="box" x="665" y="45" width="125" height="60" rx="12"/><text x="702" y="80">Report</text>
+<circle class="am" r="7"><animateMotion dur="4s" repeatCount="indefinite" path="M150 75 H665"/></circle></svg></div>
+<div class="panel"><h3>AI Corporate Assistant Platform and Learning Management System</h3>
+<div class="panel-meta"><span class="chip">Client: Aero Nigeria</span><span class="chip">EdTech / AI</span></div>
+<p class="desc">An AI-powered assistant integrated with an LMS for document generation, email drafting, document comparison, discussion summarization and web data extraction.</p>
+<h4>Technologies</h4><div class="panel-meta"><span class="chip">Playwright</span><span class="chip">TypeScript</span></div>
+<h4>Testing approach</h4><p class="desc">Test cases for each assistant workflow and LMS module, selected web journeys automated, then functional, UI and regression runs.</p>
+<h4>Key scenarios</h4><p class="desc">Document generation and comparison, email drafting, summaries, courses, examinations, certificates and role-based access.</p>
+<h4>What I did</h4><ul class="checks"><li>Created and executed test cases for AI assistant workflows and LMS modules.</li><li>Automated selected web workflows using Playwright with TypeScript.</li><li>Validated document generation, email drafting, document comparison, summaries and user interactions.</li><li>Tested courses, examinations, certificates and role-based access.</li><li>Performed functional, UI and regression testing and reported defects with clear steps.</li></ul></div>
+</div></section>
 
-        <div>
-          <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
-            <h3>AI Corporate Assistant Platform and Learning Management System (LMS)</h3>
-            <div class="panel-meta"><span class="chip">Client: Aero Nigeria</span><span class="chip">EdTech / AI</span></div>
-            <p class="desc">An AI-powered corporate assistant integrated with an LMS to support document generation, email drafting, document comparison, discussion summarization and web data extraction. The LMS supports aviation training, staff onboarding, regulatory compliance and learner progress tracking.</p>
-            <h4>What I did</h4>
-            <ul class="checks">
-              <li>Created and executed test cases for AI assistant workflows and LMS modules.</li>
-              <li>Automated selected web application workflows using Playwright with TypeScript.</li>
-              <li>Validated document generation, email drafting, document comparison, summaries and user interactions.</li>
-              <li>Tested LMS functionality covering courses, examinations, certificates and role-based access.</li>
-              <li>Performed functional, UI and regression testing and reported defects with clear reproduction steps.</li>
-            </ul>
-          </div>
-          <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
-            <h3>Command Wall: KPI Visualization and Decision Intelligence Platform</h3>
-            <div class="panel-meta"><span class="chip">Client: Internal product</span><span class="chip">Healthcare / Enterprise</span></div>
-            <p class="desc">A KPI management and visualization platform that consolidates business metrics, displays performance trends and supports alerts, escalations and data-driven recommendations.</p>
-            <h4>What I did</h4>
-            <ul class="checks">
-              <li>Created and executed test cases based on functional specifications.</li>
-              <li>Performed UI, functional, retesting and regression testing for KPI dashboards and related workflows.</li>
-              <li>Validated displayed metrics, filters, visualizations and application behavior against expected results.</li>
-              <li>Used Git for version control and worked with the team on defect investigation and resolution.</li>
-            </ul>
-          </div>
-          <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
-            <h3>Online Doctor Appointment Booking System</h3>
-            <div class="panel-meta"><span class="chip">Client: MHAW – Mental Health and Wellness, USA</span><span class="chip">Healthcare</span></div>
-            <p class="desc">An online appointment management system that lets patients search for doctors, view available slots and book appointments, while doctors manage appointment availability and patient records.</p>
-            <h4>What I did</h4>
-            <ul class="checks">
-              <li>Prepared and executed test cases for doctor search, appointment availability and booking workflows.</li>
-              <li>Performed functional and UI testing of patient-facing and doctor-facing features.</li>
-              <li>Validated appointment details and relevant data displayed within the application.</li>
-            </ul>
-          </div>
-          <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
-            <h3>Homework Assignment System</h3>
-            <div class="panel-meta"><span class="chip">Client: Wayne State University / Palo Alto University, USA</span><span class="chip">EdTech</span></div>
-            <p class="desc">A homework assignment platform with self-goal features that lets teachers assign work, monitor student progress and review completion status through reports.</p>
-            <h4>What I did</h4>
-            <ul class="checks">
-              <li>Reviewed BRD and FSD documents and prepared test cases based on business requirements.</li>
-              <li>Tested assignment creation, progress tracking, completion status and reporting workflows.</li>
-              <li>Performed functional and regression testing and validated application behavior against expected results.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="approach"><div class="wrap">
+<div class="sec-head"><h2>Automation framework</h2><p>How a Playwright and TypeScript suite is organised, from tests down to the pipeline.</p></div>
+<ol class="layers"><li><b>Tests</b><span>Specs grouped by feature, with web-first assertions and role-based locators</span></li><li><b>Fixtures</b><span>Shared setup such as signed-in users and page objects</span></li><li><b>Page objects</b><span>Locators and reusable actions for each screen</span></li><li><b>Test data</b><span>Kept apart from test logic so scenarios can be data-driven</span></li><li><b>Browsers</b><span>Chromium, Firefox and WebKit projects, run in parallel</span></li><li><b>Reporting</b><span>HTML report, screenshots and traces for failures</span></li><li><b>Pipeline</b><span>GitHub Actions runs the suite on push and pull request</span></li></ol>
+<div class="cmds">
+<div class="cmd-row"><code id="cmd-1">npx playwright test</code><button class="copy" data-copy="cmd-1" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-2">npx playwright show-report</code><button class="copy" data-copy="cmd-2" type="button">Copy</button></div>
+</div></div></section>
 
-  <section id="approach">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Playwright and TypeScript automation</h2>
-        <p>How I approach browser automation with Playwright Test.</p>
-      </div>
-      <div class="approach">
-        <div class="how"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><h3>Pick the right journeys</h3><p>Review application requirements and identify high-priority end-to-end user journeys suitable for browser automation.</p></div>
-        <div class="how"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/><path d="M13 6l-2 12"/></svg></span><h3>Write maintainable tests</h3><p>Wrote TypeScript tests with Playwright Test, using page locators, assertions and reusable page-object methods.</p></div>
-        <div class="how"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></span><h3>Keep the suite organized</h3><p>Organized test files and reusable methods to improve readability, maintainability and regression-suite coverage.</p></div>
-        <div class="how"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><h3>Own the test data</h3><p>Created and maintained test data and automated scenarios for navigation, form validation, user actions and expected UI results.</p></div>
-        <div class="how"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="14" rx="4" ry="5.5"/><path d="M9.5 8.5a2.5 2.5 0 015 0"/><path d="M3 11h5M16 11h5M4 19l4-2.5M20 19l-4-2.5M3 15h5M16 15h5"/></svg></span><h3>Debug failures locally</h3><p>Ran tests locally, analyzed failed results, debugged locator and synchronization issues, and updated scripts when application behavior changed.</p></div>
-        <div class="how"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M11 20V5M17 20v-10M3 20h18"/></svg></span><h3>Report with evidence</h3><p>Used Playwright reports, screenshots and traces to investigate failures and share execution results with the team.</p></div>
-      </div>
-      <div class="cmds">
-        <div class="cmd-row"><code id="cmd-1">npx playwright test</code><button class="copy" data-copy="cmd-1" type="button">Copy</button></div>
-        <div class="cmd-row"><code id="cmd-2">npx playwright show-report</code><button class="copy" data-copy="cmd-2" type="button">Copy</button></div>
-        <p class="cmds-note">Run the suite, then open the HTML report and use screenshots and traces to investigate failures.</p>
-      </div>
-    </div>
-  </section>
+<section id="ai"><div class="wrap">
+<div class="sec-head"><h2>AI and modern testing</h2><p>Where AI helps my testing. A person still reviews the result.</p></div>
+<div class="approach"><div class="how"><h3>Playwright MCP</h3><p>Lets an AI assistant drive a real browser and read the page structure.</p></div><div class="how"><h3>Test planning</h3><p>Draft scenarios from requirements, then review and prioritise them.</p></div><div class="how"><h3>Test generation</h3><p>AI-drafted tests are checked for locators and assertions before use.</p></div><div class="how"><h3>Browser agents</h3><p>Agents explore a flow and suggest steps to automate.</p></div><div class="how"><h3>Debugging</h3><p>Use traces and error output with an AI assistant to find likely causes.</p></div></div></div></section>
 
   <section id="education">
     <div class="wrap">
@@ -760,29 +776,6 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
     [].slice.call(document.querySelectorAll('main section')).forEach(function (s) { io.observe(s); });
   }
 
-  /* project tabs */
-  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
-  function selectTab(t, focus) {
-    tabs.forEach(function (x) {
-      var on = x === t;
-      x.setAttribute('aria-selected', String(on));
-      x.tabIndex = on ? 0 : -1;
-      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
-    });
-    if (focus) t.focus();
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { selectTab(t, false); });
-    t.addEventListener('keydown', function (e) {
-      var n = null, k = e.key;
-      if (k === 'ArrowDown' || k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
-      else if (k === 'ArrowUp' || k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (k === 'Home') n = tabs[0];
-      else if (k === 'End') n = tabs[tabs.length - 1];
-      if (n) { e.preventDefault(); selectTab(n, true); }
-    });
-  });
-
   /* sample test run */
   var rows = [].slice.call(document.querySelectorAll('#term .t-row'));
   var sum = document.getElementById('t-sum');
@@ -813,6 +806,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
   }
   rerun.addEventListener('click', run);
   if (!reduce) run();
+  else [].slice.call(document.querySelectorAll('svg.art')).forEach(function (v) { v.pauseAnimations(); });
 
   /* browser demo */
   var bPage = document.getElementById('b-page');
